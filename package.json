@@ -1,0 +1,15 @@
+{
+    "name": "smart-inventory-dashboard",
+    "version": "1.0.0",
+    "description": "Smart Inventory Dashboard",
+    "scripts": {
+        "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+        "start": "concurrently \"cd backend && node server.js\" \"cd frontend && npm run dev\"",
+        "dev": "concurrently \"cd backend && node server.js\" \"cd frontend && npm run dev\""
+    },
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "concurrently": "^9.2.1"
+    }
+}

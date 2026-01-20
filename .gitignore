@@ -1,0 +1,6 @@
+node_modules
+.env
+products.json
+dist
+build
+.DS_Store
