@@ -10,9 +10,13 @@ function App() {
   const [error, setError] = useState(null);
   const [updatingIds, setUpdatingIds] = useState([]);
   const [showAddForm, setShowAddForm] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    // Initial value from local storage or default to false
+    return localStorage.getItem('darkMode') === 'true';
+  });
 
   useEffect(() => {
+    localStorage.setItem('darkMode', darkMode); // Save whenever it changes
     if (darkMode) {
       document.body.classList.add('dark-mode');
     } else {
