@@ -36,7 +36,7 @@ const AddProductForm = ({ onAddProduct, onCancel }) => {
     return (
         <div className="modal-overlay">
             <div className="modal-content">
-                <h2>Add New Product</h2>
+                <h2>New Item</h2>
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label>Product Name</label>

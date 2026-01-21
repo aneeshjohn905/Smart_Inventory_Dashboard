@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ProductCard = ({ product, onUpdateStock, isUpdating, onDelete }) => {
+const ProductCard = ({ product, onUpdateStock, isUpdating, onDelete, onBulkUpdateClick }) => {
     const { id, name, price, stock, lowStockThreshold } = product;
 
     const isOutOfStock = stock === 0;
@@ -28,9 +28,16 @@ const ProductCard = ({ product, onUpdateStock, isUpdating, onDelete }) => {
 
             <div className="product-info">
                 <h3>{name}</h3>
+                <p style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '-0.5rem', marginBottom: '0.5rem' }}>ID: {id}</p>
                 <p className="price">₹{price.toFixed(2)}</p>
                 <p className="stock">
-                    Stock: <span className={isOutOfStock ? 'text-danger' : ''}>{stock}</span>
+                    Stock: <button
+                        className={`stock-btn ${isOutOfStock ? 'text-danger' : ''}`}
+                        onClick={() => onBulkUpdateClick(product)}
+                        title="Click to add bulk stock"
+                    >
+                        {stock}
+                    </button>
                 </p>
             </div>
 

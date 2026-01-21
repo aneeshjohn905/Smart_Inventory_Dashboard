@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ProductGrid from './components/ProductGrid';
+import StockUpdateModal from './components/StockUpdateModal';
 import AddProductForm from './components/AddProductForm';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -10,6 +11,7 @@ function App() {
   const [error, setError] = useState(null);
   const [updatingIds, setUpdatingIds] = useState([]);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [selectedProductForUpdate, setSelectedProductForUpdate] = useState(null);
   const [darkMode, setDarkMode] = useState(() => {
     // Initial value from local storage or default to false
     return localStorage.getItem('darkMode') === 'true';
@@ -44,10 +46,6 @@ function App() {
   };
 
   const updateStock = async (id, newQuantity) => {
-    // Optimistic UI update could be done here, but let's stick to reliable server confirmation for now
-    // or we can do optimistic + rollback.
-    // Given the prompt asks for "Loading states", we'll show loading state on the button.
-
     setUpdatingIds(prev => [...prev, id]);
 
     try {
@@ -120,15 +118,20 @@ function App() {
     }
   };
 
+  const handleBulkStockUpdate = (id, newTotalStock) => {
+    updateStock(id, newTotalStock);
+    setSelectedProductForUpdate(null);
+  };
+
   return (
     <div className="container">
       <div className="header-actions">
         <h1>Smart Inventory Dashboard</h1>
         <div style={{ display: 'flex', gap: '1rem' }}>
-          <button className="btn-primary" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? '☀️ Light' : '🌙 Dark'}
+          <button className="btn-theme-toggle" onClick={() => setDarkMode(!darkMode)} title={darkMode ? "Toggle Light Mode" : "Toggle Dark Mode"}>
+            {darkMode ? '☀️' : '🌙'}
           </button>
-          <button className="btn-primary" onClick={() => setShowAddForm(true)}>+ Add New Item</button>
+          <button className="btn-fab" onClick={() => setShowAddForm(true)} title="Add new item">+</button>
         </div>
       </div>
 
@@ -136,6 +139,14 @@ function App() {
         <AddProductForm
           onAddProduct={addProduct}
           onCancel={() => setShowAddForm(false)}
+        />
+      )}
+
+      {selectedProductForUpdate && (
+        <StockUpdateModal
+          product={selectedProductForUpdate}
+          onConfirm={handleBulkStockUpdate}
+          onCancel={() => setSelectedProductForUpdate(null)}
         />
       )}
 
@@ -149,6 +160,7 @@ function App() {
           onUpdateStock={updateStock}
           onDeleteProduct={deleteProduct}
           updatingIds={updatingIds}
+          onBulkUpdateClick={setSelectedProductForUpdate}
         />
       )}
     </div>

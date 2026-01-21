@@ -1,7 +1,7 @@
 import React from 'react';
 import ProductCard from './ProductCard';
 
-const ProductGrid = ({ products, onUpdateStock, updatingIds, onDeleteProduct }) => {
+const ProductGrid = ({ products, onUpdateStock, updatingIds, onDeleteProduct, onBulkUpdateClick }) => {
     if (!products || products.length === 0) {
         return <div className="no-products">No products available.</div>;
     }
@@ -15,6 +15,7 @@ const ProductGrid = ({ products, onUpdateStock, updatingIds, onDeleteProduct }) 
                     onUpdateStock={onUpdateStock}
                     onDelete={() => onDeleteProduct(product.id)}
                     isUpdating={updatingIds.includes(product.id)}
+                    onBulkUpdateClick={onBulkUpdateClick}
                 />
             ))}
         </div>
